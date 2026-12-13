@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="一个网安大二学生的折腾记录：Linux、CTF、护网、还有期末作业。">
+<meta name="author" content="吝西钊">
+<meta name="theme-color" content="#5b83ff">
+<link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+<title>吝西钊 · 日志</title>
+<script>
+(function () {
+  var dark = false;
+  try { var s = localStorage.getItem('seclab-theme'); if (s) dark = s === 'dark'; }
+  catch (e) {}
+  document.documentElement.className = dark ? 'dark' : 'light';
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body class="page-home">
+  <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5b83ff"/><stop offset="1" stop-color="#22c9a8"/>
+        </linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#brandGrad)"/>
+        <path d="M17 24 l11 8 -11 8" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="33" y="39" width="15" height="4.4" rx="2.2" fill="#fff"/>
+        <circle cx="49" cy="17" r="3.4" fill="#fff" opacity=".72"/>
+      </svg>
+      <span class="brand-text">吝西钊 · 日志</span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="主导航">
+      <a href="/" class="active">首页</a>
+      <a href="/archives/" class="">归档</a>
+      <a href="/archives/#tags">标签</a>
+      <a href="/archives/#categories">分类</a>
+      <a href="http://192.168.140.128/wordpress/?page_id=78" target="_blank" rel="noopener">期末作业</a>
+      <a href="/about/" class="">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换主题">☾</button>
+      <button id="search-open" class="icon-btn" type="button" aria-label="搜索">⌕</button>
+      <button id="nav-toggle" class="icon-btn menu-btn" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+  <main id="main-content"><div class="home-banner" id="home-banner">
+  <div class="banner-bg" aria-hidden="true">
+    <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+    <span class="bg-grid"></span>
+  </div>
+  <canvas id="particles" class="particles" aria-hidden="true"></canvas>
+
+  <div class="banner-content">
+    <div class="hero-eyebrow"><span class="eyebrow-dot"></span>网络空间安全 · 2025 级 · 202550100110</div>
+    <h1 class="hero-greeting">Hello, World<span class="hero-period">.</span></h1>
+    <div class="hero-typed"><span class="prompt">$</span> <span id="typed"></span><span class="hero-cursor">|</span></div>
+    <p class="hero-bio">今年第一次学 Linux，把课上学到的东西一件件做出来。这里放我的作业、实验和折腾记录。</p>
+    <div class="hero-social glass-pill">
+      
+      <a href="http://192.168.140.128/wordpress/?page_id=78" target="_blank" rel="noopener"><span class="soc-icon">◈</span>期末作业站</a>
+      
+      <a href="/archives/" ><span class="soc-icon">▤</span>归档</a>
+      
+      <a href="/archives/#tags" ><span class="soc-icon">◎</span>标签</a>
+      
+      <a href="/about/" ><span class="soc-icon">◉</span>关于我</a>
+      
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat glass"><b>2025</b><span>入学年级</span></div>
+      <div class="hero-stat glass"><b>NO.3</b><span>护网吉林省</span></div>
+      <div class="hero-stat glass"><b>1st</b><span>学期 Linux</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue" id="scroll-cue"><span>↓</span></div>
+</div>
+
+<section class="post-list-section" id="main-posts">
+  <div class="posts-container">
+    <div class="section-head reveal">
+      <h2>最近写了点什么</h2>
+      <a href="/archives/">全部归档 →</a>
+    </div>
+
+    
+    <article class="post-card reveal">
+      <div class="post-meta">
+        <time datetime="2026-12-13">2026-12-13</time>
+        
+        <span class="post-cat">折腾记录</span>
+        
+      </div>
+      <h3 class="post-title"><a href="/2026/12/13/how-i-built-this-blog/">这个博客是怎么搭起来的</a></h3>
+      <p class="post-excerpt">用 Hexo 生成静态站点，主题是我自己写的，没套现成模板。图标是画的一个 SVG，首屏背景是 CSS 渐变光斑加网格，没有用任何外部图片。也就是说，从页面结构到样式到脚本，每一行都能说清楚是怎么来的。 为什么选静态博客课上学的是命令和服务…</p>
+      <div class="post-foot">
+        
+        <div class="post-tags"><span class="tag">#Linux</span><span class="tag">#Hexo</span><span class="tag">#前端</span></div>
+        
+        <a class="read-more" href="/2026/12/13/how-i-built-this-blog/">阅读全文 →</a>
+      </div>
+    </article>
+    
+    <article class="post-card reveal">
+      <div class="post-meta">
+        <time datetime="2026-12-13">2026-12-13</time>
+        
+        <span class="post-cat">前端</span>
+        
+      </div>
+      <h3 class="post-title"><a href="/2026/12/13/glass-theme-notes/">给自己写了个玻璃拟态主题</a></h3>
+      <p class="post-excerpt">之前做作业的时候，前端 UI 这块花了不少功夫。这次搭博客，我想试试另一种风格：苹果那种浅色毛玻璃、卡片悬浮的感觉。 主题是我自己写的，没用现成的。原因很简单——现成主题改起来束手束脚，自己写反而更快，而且想要什么效果就能加什么。 玻璃效果…</p>
+      <div class="post-foot">
+        
+        <div class="post-tags"><span class="tag">#Hexo</span><span class="tag">#CSS</span><span class="tag">#前端</span></div>
+        
+        <a class="read-more" href="/2026/12/13/glass-theme-notes/">阅读全文 →</a>
+      </div>
+    </article>
+    
+    <article class="post-card reveal">
+      <div class="post-meta">
+        <time datetime="2026-12-11">2026-12-11</time>
+        
+        <span class="post-cat">课程笔记</span>
+        
+      </div>
+      <h3 class="post-title"><a href="/2026/12/11/linux-commands-i-actually-use/">第一次学 Linux，我这学期真正在用的命令</a></h3>
+      <p class="post-excerpt">今年第一次上 Linux 专业课。课本上的命令表很长，但真正记下来的，都是被问题逼着查过、又自己敲过好几遍的那些。按用途理一遍，也顺便给期末答辩备个底。 看系统状态123456uname -a # 内核和发行版信息lsb_release -…</p>
+      <div class="post-foot">
+        
+        <div class="post-tags"><span class="tag">#Linux</span><span class="tag">#命令</span><span class="tag">#笔记</span></div>
+        
+        <a class="read-more" href="/2026/12/11/linux-commands-i-actually-use/">阅读全文 →</a>
+      </div>
+    </article>
+    
+    <article class="post-card reveal">
+      <div class="post-meta">
+        <time datetime="2026-12-10">2026-12-10</time>
+        
+        <span class="post-cat">课程作业</span>
+        
+      </div>
+      <h3 class="post-title"><a href="/2026/12/10/linux-final-project/">我的 Linux 期末作业，做成了一个网站</a></h3>
+      <p class="post-excerpt">这学期第一次系统学 Linux，期末作业我不想只交一份文档。老师让做的东西，我总想把它真正跑起来看看。 于是就有了这个站点：一台跑着 Ubuntu + Apache 的服务器，上面装了 WordPress，我又顺手给它写了个科技风格的主题。…</p>
+      <div class="post-foot">
+        
+        <div class="post-tags"><span class="tag">#Linux</span><span class="tag">#WordPress</span><span class="tag">#期末</span></div>
+        
+        <a class="read-more" href="/2026/12/10/linux-final-project/">阅读全文 →</a>
+      </div>
+    </article>
+    
+    <article class="post-card reveal">
+      <div class="post-meta">
+        <time datetime="2026-11-22">2026-11-22</time>
+        
+        <span class="post-cat">经历</span>
+        
+      </div>
+      <h3 class="post-title"><a href="/2026/11/22/huwang-notes/">护网那阵子，我学到的几件事</a></h3>
+      <p class="post-excerpt">护网行动吉林省第三名。这是去年到今年之间，我花时间最多的一件事。 具体过程不方便细说，但有几件事挺值得记下来，也算给自己留个备忘。 攻击面思维以前学安全，总觉得是”学一堆漏洞利用工具”。真到了护网才发现，最重要的能力是先看清楚对方暴露了什么…</p>
+      <div class="post-foot">
+        
+        <div class="post-tags"><span class="tag">#护网</span><span class="tag">#安全</span><span class="tag">#比赛</span></div>
+        
+        <a class="read-more" href="/2026/11/22/huwang-notes/">阅读全文 →</a>
+      </div>
+    </article>
+    
+
+    
+  </div>
+</section>
+</main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="fb-dot"></span>吝西钊's SecLab</div>
+    <p>© 2026 吝西钊 · Hexo 生成 · 主题、图标、背景全部自己写的</p>
+    <p class="footer-sub">学号 202550100110 · 护网行动吉林省第三名</p>
+  </div>
+</footer>
+
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true">
+    <div class="search-box glass">
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input id="search-input" type="search" placeholder="搜索文章标题…" autocomplete="off">
+        <button id="search-close" type="button" aria-label="关闭搜索">✕</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script>
+    window.__POSTS__ = [{"title":"我的 Linux 期末作业，做成了一个网站","url":"/2026/12/10/linux-final-project/","date":"2026-12-10"},{"title":"给自己写了个玻璃拟态主题","url":"/2026/12/13/glass-theme-notes/","date":"2026-12-13"},{"title":"护网那阵子，我学到的几件事","url":"/2026/11/22/huwang-notes/","date":"2026-11-22"},{"title":"这个博客是怎么搭起来的","url":"/2026/12/13/how-i-built-this-blog/","date":"2026-12-13"},{"title":"第一次学 Linux，我这学期真正在用的命令","url":"/2026/12/11/linux-commands-i-actually-use/","date":"2026-12-11"}];
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
