@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="一个网安大二学生的折腾记录：Linux、CTF、护网、还有期末作业。">
+<meta name="author" content="吝西钊">
+<meta name="theme-color" content="#5b83ff">
+<link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+<title>我的 Linux 期末作业，做成了一个网站 | 吝西钊 · 日志</title>
+<script>
+(function () {
+  var dark = false;
+  try { var s = localStorage.getItem('seclab-theme'); if (s) dark = s === 'dark'; }
+  catch (e) {}
+  document.documentElement.className = dark ? 'dark' : 'light';
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body class="page-inner">
+  <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5b83ff"/><stop offset="1" stop-color="#22c9a8"/>
+        </linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#brandGrad)"/>
+        <path d="M17 24 l11 8 -11 8" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="33" y="39" width="15" height="4.4" rx="2.2" fill="#fff"/>
+        <circle cx="49" cy="17" r="3.4" fill="#fff" opacity=".72"/>
+      </svg>
+      <span class="brand-text">吝西钊 · 日志</span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="主导航">
+      <a href="/" class="">首页</a>
+      <a href="/archives/" class="">归档</a>
+      <a href="/archives/#tags">标签</a>
+      <a href="/archives/#categories">分类</a>
+      <a href="http://192.168.140.128/wordpress/?page_id=78" target="_blank" rel="noopener">期末作业</a>
+      <a href="/about/" class="">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换主题">☾</button>
+      <button id="search-open" class="icon-btn" type="button" aria-label="搜索">⌕</button>
+      <button id="nav-toggle" class="icon-btn menu-btn" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+  <main id="main-content"><article class="article-wrap">
+  <div class="article-head glass reveal">
+    <div class="article-meta">
+      <time datetime="2026-12-10">2026-12-10</time>
+      
+      <span class="article-cat">◈ 课程作业</span>
+      
+    </div>
+    <h1 class="article-title">我的 Linux 期末作业，做成了一个网站</h1>
+    
+    <div class="article-tags"><span class="tag">#Linux</span><span class="tag">#WordPress</span><span class="tag">#期末</span></div>
+    
+  </div>
+
+  <div class="article-body glass reveal">
+    <p>这学期第一次系统学 Linux，期末作业我不想只交一份文档。老师让做的东西，我总想把它真正跑起来看看。</p>
+<p>于是就有了这个站点：一台跑着 Ubuntu + Apache 的服务器，上面装了 WordPress，我又顺手给它写了个科技风格的主题。从装系统、配数据库、调权限，到最后页面上每一个按钮能动，全都是自己一点点试出来的。</p>
+<h2 id="为什么这么做"><a href="#为什么这么做" class="headerlink" title="为什么这么做"></a>为什么这么做</h2><p>课程讲的是命令和服务，但如果只停在<code>敲完这条命令就结束了</code>，其实记不住。把 Linux 当成一个能搭东西的平台，遇到问题时得自己去查、去试，这比背命令有意思多了。</p>
+<p>我学的方向是网络空间安全，所以做的时候特意往安全那边靠了靠：用户权限怎么分、SSH 怎么加固、防火墙开哪些口、日志去哪儿看。这些不是作业要求，但我觉得既然做了，就顺便把课程和方向串起来。</p>
+<h2 id="过程里卡住的几个地方"><a href="#过程里卡住的几个地方" class="headerlink" title="过程里卡住的几个地方"></a>过程里卡住的几个地方</h2><p><strong>目录权限问题。</strong> WordPress 上传文件失败，查了半天是 <code>www-data</code> 用户对目录没写权限。改了属主和权限位才通，这件事让我真正理解了 Linux 权限模型不是背下来的规则。</p>
+<p><strong>固定链接 404。</strong> 页面能打开，但一换中文标题生成的链接就 404。最后把 slug 改成英文短链接才解决。这个坑挺具体的，写在这里免得以后再踩。</p>
+<p><strong>样式表整个没了。</strong> 有次主题样式突然全部失效，页面退化成纯文本。查出来是 <code>style.css</code> 被清空成了 0 字节，而且主题的 <code>header.php</code> 本来就没输出样式表链接。后来通过后台编辑器把样式写回去，再在头部补上引用，才恢复正常。</p>
+<h2 id="现在这个站点"><a href="#现在这个站点" class="headerlink" title="现在这个站点"></a>现在这个站点</h2><p>它现在不只是一个首页，而是一整套能讲的东西：</p>
+<ul>
+<li>系统架构与服务拓扑</li>
+<li>环境搭建实录</li>
+<li>安全加固清单</li>
+<li>网络验证与日志分析</li>
+<li>自动化脚本</li>
+<li>故障排查手册</li>
+<li>答辩问答库</li>
+</ul>
+<p>老师一对一问的时候，从任何一个点切进去都能聊。这比交一份打印稿踏实。</p>
+<h2 id="一点感受"><a href="#一点感受" class="headerlink" title="一点感受"></a>一点感受</h2><p>第一次学 Linux 最大的收获，不是记住了多少命令，而是开始习惯从系统角度看问题：一个服务为什么起不来，一个文件为什么写不进去，背后都有原因，而这些原因是可以被查出来的。</p>
+<p>这门课我学得挺晚，但做下来挺有意思。</p>
+<blockquote>
+<p>项目地址在首页的链接里，可以直接点进去看。</p>
+</blockquote>
+
+  </div>
+
+  <div class="article-nav">
+    <a class="glass nav-card" href="/2026/12/11/linux-commands-i-actually-use/"><span>← 上一篇</span><strong>第一次学 Linux，我这学期真正在用的命令</strong></a>
+    <a class="glass nav-card" href="/2026/11/22/huwang-notes/"><span>下一篇 →</span><strong>护网那阵子，我学到的几件事</strong></a>
+  </div>
+</article>
+</main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="fb-dot"></span>吝西钊's SecLab</div>
+    <p>© 2026 吝西钊 · Hexo 生成 · 主题、图标、背景全部自己写的</p>
+    <p class="footer-sub">学号 202550100110 · 护网行动吉林省第三名</p>
+  </div>
+</footer>
+
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true">
+    <div class="search-box glass">
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input id="search-input" type="search" placeholder="搜索文章标题…" autocomplete="off">
+        <button id="search-close" type="button" aria-label="关闭搜索">✕</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script>
+    window.__POSTS__ = [{"title":"我的 Linux 期末作业，做成了一个网站","url":"/2026/12/10/linux-final-project/","date":"2026-12-10"},{"title":"给自己写了个玻璃拟态主题","url":"/2026/12/13/glass-theme-notes/","date":"2026-12-13"},{"title":"护网那阵子，我学到的几件事","url":"/2026/11/22/huwang-notes/","date":"2026-11-22"},{"title":"这个博客是怎么搭起来的","url":"/2026/12/13/how-i-built-this-blog/","date":"2026-12-13"},{"title":"第一次学 Linux，我这学期真正在用的命令","url":"/2026/12/11/linux-commands-i-actually-use/","date":"2026-12-11"}];
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
