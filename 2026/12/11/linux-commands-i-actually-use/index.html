@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="一个网安大二学生的折腾记录：Linux、CTF、护网、还有期末作业。">
+<meta name="author" content="吝西钊">
+<meta name="theme-color" content="#5b83ff">
+<link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+<title>第一次学 Linux，我这学期真正在用的命令 | 吝西钊 · 日志</title>
+<script>
+(function () {
+  var dark = false;
+  try { var s = localStorage.getItem('seclab-theme'); if (s) dark = s === 'dark'; }
+  catch (e) {}
+  document.documentElement.className = dark ? 'dark' : 'light';
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body class="page-inner">
+  <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5b83ff"/><stop offset="1" stop-color="#22c9a8"/>
+        </linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#brandGrad)"/>
+        <path d="M17 24 l11 8 -11 8" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="33" y="39" width="15" height="4.4" rx="2.2" fill="#fff"/>
+        <circle cx="49" cy="17" r="3.4" fill="#fff" opacity=".72"/>
+      </svg>
+      <span class="brand-text">吝西钊 · 日志</span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="主导航">
+      <a href="/" class="">首页</a>
+      <a href="/archives/" class="">归档</a>
+      <a href="/archives/#tags">标签</a>
+      <a href="/archives/#categories">分类</a>
+      <a href="http://192.168.140.128/wordpress/?page_id=78" target="_blank" rel="noopener">期末作业</a>
+      <a href="/about/" class="">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换主题">☾</button>
+      <button id="search-open" class="icon-btn" type="button" aria-label="搜索">⌕</button>
+      <button id="nav-toggle" class="icon-btn menu-btn" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+  <main id="main-content"><article class="article-wrap">
+  <div class="article-head glass reveal">
+    <div class="article-meta">
+      <time datetime="2026-12-11">2026-12-11</time>
+      
+      <span class="article-cat">◈ 课程笔记</span>
+      
+    </div>
+    <h1 class="article-title">第一次学 Linux，我这学期真正在用的命令</h1>
+    
+    <div class="article-tags"><span class="tag">#Linux</span><span class="tag">#命令</span><span class="tag">#笔记</span></div>
+    
+  </div>
+
+  <div class="article-body glass reveal">
+    <p>今年第一次上 Linux 专业课。课本上的命令表很长，但真正记下来的，都是被问题逼着查过、又自己敲过好几遍的那些。按用途理一遍，也顺便给期末答辩备个底。</p>
+<h2 id="看系统状态"><a href="#看系统状态" class="headerlink" title="看系统状态"></a>看系统状态</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">uname</span> -a            <span class="comment"># 内核和发行版信息</span></span><br><span class="line">lsb_release -a      <span class="comment"># 发行版版本</span></span><br><span class="line"><span class="built_in">uptime</span>              <span class="comment"># 跑了多久、负载</span></span><br><span class="line">free -h             <span class="comment"># 内存</span></span><br><span class="line"><span class="built_in">df</span> -h               <span class="comment"># 磁盘</span></span><br><span class="line">top / htop          <span class="comment"># 进程和资源占用</span></span><br></pre></td></tr></table></figure>
+
+<p>装完 Ubuntu Server 第一件事就是这套，先确认机器是什么、还剩多少空间。</p>
+<h2 id="文件和权限"><a href="#文件和权限" class="headerlink" title="文件和权限"></a>文件和权限</h2><p>权限模型我是踩了坑才真懂的。WordPress 传不上文件，查出来是 <code>www-data</code> 对目录没写权限。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ls</span> -la                       <span class="comment"># 看权限位和属主</span></span><br><span class="line"><span class="built_in">chmod</span> 755 /path/to/dir       <span class="comment"># 改权限</span></span><br><span class="line"><span class="built_in">chown</span> -R www-data:www-data /var/www/html   <span class="comment"># 改属主</span></span><br><span class="line">find . -<span class="built_in">type</span> f -name <span class="string">&quot;*.log&quot;</span> <span class="comment"># 按条件找文件</span></span><br></pre></td></tr></table></figure>
+
+<p><code>rwx</code> 对文件和目录含义不一样，目录的 <code>x</code> 是「能不能进去」，这个点我被问过一次才记牢。</p>
+<h2 id="服务管理"><a href="#服务管理" class="headerlink" title="服务管理"></a>服务管理</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">systemctl status apache2</span><br><span class="line">systemctl restart apache2</span><br><span class="line">systemctl <span class="built_in">enable</span> nginx        <span class="comment"># 开机自启</span></span><br><span class="line">journalctl -u apache2 -f      <span class="comment"># 跟日志</span></span><br><span class="line">ss -tlnp                     <span class="comment"># 看监听端口</span></span><br></pre></td></tr></table></figure>
+
+<p><code>ss -tlnp</code> 特别常用，服务起没起来、端口开没开，一眼就知道。</p>
+<h2 id="网络与排查"><a href="#网络与排查" class="headerlink" title="网络与排查"></a>网络与排查</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">ip addr</span><br><span class="line">ping -c 4 192.168.140.128</span><br><span class="line">curl -I http://localhost/     <span class="comment"># 只看响应头</span></span><br><span class="line">nmap -sV 192.168.140.128      <span class="comment"># 授权范围内扫自己的机器</span></span><br></pre></td></tr></table></figure>
+
+<p>学网安的，<code>curl -I</code> 和 <code>nmap</code> 用得比别人多一些。做期末作业时我用它们确认过 Apache 起来了、端口只开了该开的。</p>
+<h2 id="日志"><a href="#日志" class="headerlink" title="日志"></a>日志</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">tail</span> -f /var/log/apache2/error.log</span><br><span class="line">grep <span class="string">&quot;404&quot;</span> /var/log/apache2/access.log</span><br></pre></td></tr></table></figure>
+
+<p>固定链接 404 那次，就是靠 <code>tail -f</code> 盯着日志才定位到 rewrite 的问题。</p>
+<h2 id="一点体会"><a href="#一点体会" class="headerlink" title="一点体会"></a>一点体会</h2><p>命令不用背，用到第三次自然就记住了。但这门课真正给我的是另一件事：出问题时知道该去哪一层找——是权限、是服务没起、是端口没开、还是配置写错了。这个思路后来在护网的时候也用上了。</p>
+
+  </div>
+
+  <div class="article-nav">
+    <a class="glass nav-card" href="/2026/12/13/glass-theme-notes/"><span>← 上一篇</span><strong>给自己写了个玻璃拟态主题</strong></a>
+    <a class="glass nav-card" href="/2026/12/10/linux-final-project/"><span>下一篇 →</span><strong>我的 Linux 期末作业，做成了一个网站</strong></a>
+  </div>
+</article>
+</main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="fb-dot"></span>吝西钊's SecLab</div>
+    <p>© 2026 吝西钊 · Hexo 生成 · 主题、图标、背景全部自己写的</p>
+    <p class="footer-sub">学号 202550100110 · 护网行动吉林省第三名</p>
+  </div>
+</footer>
+
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true">
+    <div class="search-box glass">
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input id="search-input" type="search" placeholder="搜索文章标题…" autocomplete="off">
+        <button id="search-close" type="button" aria-label="关闭搜索">✕</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script>
+    window.__POSTS__ = [{"title":"我的 Linux 期末作业，做成了一个网站","url":"/2026/12/10/linux-final-project/","date":"2026-12-10"},{"title":"给自己写了个玻璃拟态主题","url":"/2026/12/13/glass-theme-notes/","date":"2026-12-13"},{"title":"护网那阵子，我学到的几件事","url":"/2026/11/22/huwang-notes/","date":"2026-11-22"},{"title":"这个博客是怎么搭起来的","url":"/2026/12/13/how-i-built-this-blog/","date":"2026-12-13"},{"title":"第一次学 Linux，我这学期真正在用的命令","url":"/2026/12/11/linux-commands-i-actually-use/","date":"2026-12-11"}];
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
