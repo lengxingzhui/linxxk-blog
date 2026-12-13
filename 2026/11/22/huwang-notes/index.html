@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="一个网安大二学生的折腾记录：Linux、CTF、护网、还有期末作业。">
+<meta name="author" content="吝西钊">
+<meta name="theme-color" content="#5b83ff">
+<link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+<title>护网那阵子，我学到的几件事 | 吝西钊 · 日志</title>
+<script>
+(function () {
+  var dark = false;
+  try { var s = localStorage.getItem('seclab-theme'); if (s) dark = s === 'dark'; }
+  catch (e) {}
+  document.documentElement.className = dark ? 'dark' : 'light';
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body class="page-inner">
+  <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5b83ff"/><stop offset="1" stop-color="#22c9a8"/>
+        </linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#brandGrad)"/>
+        <path d="M17 24 l11 8 -11 8" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="33" y="39" width="15" height="4.4" rx="2.2" fill="#fff"/>
+        <circle cx="49" cy="17" r="3.4" fill="#fff" opacity=".72"/>
+      </svg>
+      <span class="brand-text">吝西钊 · 日志</span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="主导航">
+      <a href="/" class="">首页</a>
+      <a href="/archives/" class="">归档</a>
+      <a href="/archives/#tags">标签</a>
+      <a href="/archives/#categories">分类</a>
+      <a href="http://192.168.140.128/wordpress/?page_id=78" target="_blank" rel="noopener">期末作业</a>
+      <a href="/about/" class="">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换主题">☾</button>
+      <button id="search-open" class="icon-btn" type="button" aria-label="搜索">⌕</button>
+      <button id="nav-toggle" class="icon-btn menu-btn" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+  <main id="main-content"><article class="article-wrap">
+  <div class="article-head glass reveal">
+    <div class="article-meta">
+      <time datetime="2026-11-22">2026-11-22</time>
+      
+      <span class="article-cat">◈ 经历</span>
+      
+    </div>
+    <h1 class="article-title">护网那阵子，我学到的几件事</h1>
+    
+    <div class="article-tags"><span class="tag">#护网</span><span class="tag">#安全</span><span class="tag">#比赛</span></div>
+    
+  </div>
+
+  <div class="article-body glass reveal">
+    <p>护网行动吉林省第三名。这是去年到今年之间，我花时间最多的一件事。</p>
+<p>具体过程不方便细说，但有几件事挺值得记下来，也算给自己留个备忘。</p>
+<h2 id="攻击面思维"><a href="#攻击面思维" class="headerlink" title="攻击面思维"></a>攻击面思维</h2><p>以前学安全，总觉得是”学一堆漏洞利用工具”。真到了护网才发现，最重要的能力是<strong>先看清楚对方暴露了什么</strong>。</p>
+<p>一个服务开着什么端口、什么版本、什么默认配置，这些信息比任何花哨的 payload 都管用。很多时候问题不是出在复杂的漏洞上，而是出在没人改的弱口令、没人关的调试接口、没人管的废弃子域名上。</p>
+<h2 id="日志是现场"><a href="#日志是现场" class="headerlink" title="日志是现场"></a>日志是现场</h2><p>护网期间看日志看到眼酸，但也真正理解了日志的意义。一条异常请求本身说明不了什么，但把它放进时间线里，和前后几十条请求放在一起看，攻击者什么路径进来的就清楚了。</p>
+<p>这也是我后来做 Linux 作业时刻意把日志分析做进去的原因——那不是课本上的知识点，是真用过的东西。</p>
+<h2 id="团队比个人重要"><a href="#团队比个人重要" class="headerlink" title="团队比个人重要"></a>团队比个人重要</h2><p>一个人再强也有盲区。我们队里有人擅长信息收集，有人擅长 Web，有人专门盯内网。分工明确之后效率完全不一样。遇到卡住的点，换个人看五分钟可能就通了。</p>
+<h2 id="和课程的关系"><a href="#和课程的关系" class="headerlink" title="和课程的关系"></a>和课程的关系</h2><p>很多人问护网和 Linux 课有什么关系。关系挺大的：你要看得懂服务器上的日志，得理解权限和进程；你要判断一个异常连接是不是攻击，得懂网络基础；你要在受控环境里复现问题，得会搭环境。</p>
+<p>Linux 不是一门孤立的课，它是这些事情的地基。</p>
+<h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>成绩是结果，过程里学到的东西才是自己的。把这段经历写在这里，也算给后面的学弟学妹留个参考——别只盯着打比赛，把基础打扎实，比赛成绩是自然的事。</p>
+
+  </div>
+
+  <div class="article-nav">
+    <a class="glass nav-card" href="/2026/12/10/linux-final-project/"><span>← 上一篇</span><strong>我的 Linux 期末作业，做成了一个网站</strong></a>
+    
+  </div>
+</article>
+</main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="fb-dot"></span>吝西钊's SecLab</div>
+    <p>© 2026 吝西钊 · Hexo 生成 · 主题、图标、背景全部自己写的</p>
+    <p class="footer-sub">学号 202550100110 · 护网行动吉林省第三名</p>
+  </div>
+</footer>
+
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true">
+    <div class="search-box glass">
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input id="search-input" type="search" placeholder="搜索文章标题…" autocomplete="off">
+        <button id="search-close" type="button" aria-label="关闭搜索">✕</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script>
+    window.__POSTS__ = [{"title":"我的 Linux 期末作业，做成了一个网站","url":"/2026/12/10/linux-final-project/","date":"2026-12-10"},{"title":"给自己写了个玻璃拟态主题","url":"/2026/12/13/glass-theme-notes/","date":"2026-12-13"},{"title":"护网那阵子，我学到的几件事","url":"/2026/11/22/huwang-notes/","date":"2026-11-22"},{"title":"这个博客是怎么搭起来的","url":"/2026/12/13/how-i-built-this-blog/","date":"2026-12-13"},{"title":"第一次学 Linux，我这学期真正在用的命令","url":"/2026/12/11/linux-commands-i-actually-use/","date":"2026-12-11"}];
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
