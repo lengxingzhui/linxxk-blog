@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="网络安全、Linux 与一些折腾记录。">
+<meta name="author" content="LinXXz">
+<meta name="theme-color" content="#5b83ff">
+<link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+<title>软链接和硬链接，到底差在哪 | LinXXz</title>
+<script>
+(function () {
+  var dark = false;
+  try { var s = localStorage.getItem('seclab-theme'); if (s) dark = s === 'dark'; }
+  catch (e) {}
+  document.documentElement.className = dark ? 'dark' : 'light';
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body class="page-inner">
+  <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5b83ff"/><stop offset="1" stop-color="#22c9a8"/>
+        </linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#brandGrad)"/>
+        <path d="M17 24 l11 8 -11 8" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="33" y="39" width="15" height="4.4" rx="2.2" fill="#fff"/>
+        <circle cx="49" cy="17" r="3.4" fill="#fff" opacity=".72"/>
+      </svg>
+      <span class="brand-text">LinXXz</span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="主导航">
+      <a href="/" class="">首页</a>
+      <a href="/archives/" class="">归档</a>
+      <a href="/archives/#tags">标签</a>
+      <a href="/archives/#categories">分类</a>
+      <a href="http://192.168.140.128/wordpress/?page_id=78" target="_blank" rel="noopener">期末作业</a>
+      <a href="/about/" class="">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换主题">☾</button>
+      <button id="search-open" class="icon-btn" type="button" aria-label="搜索">⌕</button>
+      <button id="nav-toggle" class="icon-btn menu-btn" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+  <main id="main-content"><article class="article-wrap">
+  <div class="article-head glass reveal">
+    <div class="article-meta">
+      <time datetime="2026-12-13">2026-12-13</time>
+      
+      <span class="article-cat">◈ 课程笔记</span>
+      
+    </div>
+    <h1 class="article-title">软链接和硬链接，到底差在哪</h1>
+    
+    <div class="article-tags"><span class="tag">#Linux</span><span class="tag">#命令</span><span class="tag">#文件系统</span></div>
+    
+  </div>
+
+  <div class="article-body glass reveal">
+    <p>做文件目录作业的时候，有个实验专门对比硬链接和软链接。做完才真正搞懂这俩的区别，比背定义有用多了。</p>
+<h2 id="先建两个链接"><a href="#先建两个链接" class="headerlink" title="先建两个链接"></a>先建两个链接</h2><p>在目录里建个文件，再分别建硬链接和软链接：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;important data&quot;</span> &gt; original.txt</span><br><span class="line"><span class="built_in">ln</span> original.txt hard.txt      <span class="comment"># 硬链接</span></span><br><span class="line"><span class="built_in">ln</span> -s original.txt soft.txt   <span class="comment"># 软链接</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="用-ls-li-看-inode"><a href="#用-ls-li-看-inode" class="headerlink" title="用 ls -li 看 inode"></a>用 ls -li 看 inode</h2><p><code>ls -li</code> 能同时看到 inode 号和链接数，这是关键一步：硬链接和源文件的 <strong>inode 号相同</strong>，软链接则不一样。</p>
+<h2 id="删掉源文件试试"><a href="#删掉源文件试试" class="headerlink" title="删掉源文件试试"></a>删掉源文件试试</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">rm</span> original.txt</span><br><span class="line"><span class="built_in">cat</span> hard.txt   <span class="comment"># 还能读到内容</span></span><br><span class="line"><span class="built_in">cat</span> soft.txt   <span class="comment"># 报错，找不到文件</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="为什么"><a href="#为什么" class="headerlink" title="为什么"></a>为什么</h2><ul>
+<li><strong>硬链接</strong>：和源文件指向同一个 inode，相当于给同一个文件多起了个名字。删掉源文件，inode 还在，内容还在。</li>
+<li><strong>软链接</strong>：存的是「源文件的路径」，相当于快捷方式。源文件删了，路径失效，链接就断了。</li>
+</ul>
+<p>一句话：硬链接是「同一个文件的另一个名字」，软链接是「指向路径的快捷方式」。</p>
+<h2 id="一个容易踩的坑"><a href="#一个容易踩的坑" class="headerlink" title="一个容易踩的坑"></a>一个容易踩的坑</h2><p><code>ln -s</code> 后面的路径尽量写绝对路径。因为软链接存的是路径字符串，如果写相对路径，链接文件被移动位置后，就会指向错误的地方。</p>
+
+  </div>
+
+  <div class="article-nav">
+    <a class="glass nav-card" href="/2026/12/13/linux-user-management/"><span>← 上一篇</span><strong>Linux 用户管理：从建用户到设密码策略</strong></a>
+    <a class="glass nav-card" href="/2026/12/13/how-i-built-this-blog/"><span>下一篇 →</span><strong>这个博客是怎么搭起来的</strong></a>
+  </div>
+</article>
+</main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="fb-dot"></span>LinXXz's SecLab</div>
+    <p>© 2026 LinXXz · Hexo 生成 · 主题、图标、背景全部自己写的</p>
+  </div>
+</footer>
+
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true">
+    <div class="search-box glass">
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input id="search-input" type="search" placeholder="搜索文章标题…" autocomplete="off">
+        <button id="search-close" type="button" aria-label="关闭搜索">✕</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script>
+    window.__POSTS__ = [{"title":"我的 Linux 期末作业，做成了一个网站","url":"/2026/12/10/linux-final-project/","date":"2026-12-10"},{"title":"给自己写了个玻璃拟态主题","url":"/2026/12/13/glass-theme-notes/","date":"2026-12-13"},{"title":"护网那阵子，我学到的几件事","url":"/2026/11/22/huwang-notes/","date":"2026-11-22"},{"title":"这个博客是怎么搭起来的","url":"/2026/12/13/how-i-built-this-blog/","date":"2026-12-13"},{"title":"第一次学 Linux，我这学期真正在用的命令","url":"/2026/12/11/linux-commands-i-actually-use/","date":"2026-12-11"},{"title":"软链接和硬链接，到底差在哪","url":"/2026/12/13/hardlink-vs-symlink/","date":"2026-12-13"},{"title":"Linux 用户管理：从建用户到设密码策略","url":"/2026/12/13/linux-user-management/","date":"2026-12-13"}];
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
