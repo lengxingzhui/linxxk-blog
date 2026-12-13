@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="一个网安大二学生的折腾记录：Linux、CTF、护网、还有期末作业。">
-<meta name="author" content="吝西钊">
+<meta name="description" content="网络安全、Linux 与一些折腾记录。">
+<meta name="author" content="LinXXz">
 <meta name="theme-color" content="#5b83ff">
 <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
-<title>吝西钊 · 日志</title>
+<title>LinXXz</title>
 <script>
 (function () {
   var dark = false;
@@ -33,7 +33,7 @@
         <rect x="33" y="39" width="15" height="4.4" rx="2.2" fill="#fff"/>
         <circle cx="49" cy="17" r="3.4" fill="#fff" opacity=".72"/>
       </svg>
-      <span class="brand-text">吝西钊 · 日志</span>
+      <span class="brand-text">LinXXz</span>
     </a>
     <nav class="nav" id="main-nav" aria-label="主导航">
       <a href="/" class="active">首页</a>
@@ -60,10 +60,10 @@
   <canvas id="particles" class="particles" aria-hidden="true"></canvas>
 
   <div class="banner-content">
-    <div class="hero-eyebrow"><span class="eyebrow-dot"></span><span class="kana-tag">サイバー</span>网络空间安全 · 2025 级 · 202550100110</div>
+    <div class="hero-eyebrow"><span class="eyebrow-dot"></span><span class="kana-tag">サイバー</span>网络安全</div>
     <h1 class="hero-greeting">Hello, World<span class="hero-period">.</span></h1>
     <div class="hero-typed"><span class="prompt">$</span> <span id="typed"></span><span class="hero-cursor">|</span></div>
-    <p class="hero-bio">今年第一次学 Linux，把课上学到的东西一件件做出来。这里放我的作业、实验和折腾记录。</p>
+    <p class="hero-bio">记录 Linux、网络安全和一些折腾过程。代码、实验、踩坑，都放在这里。</p>
     <div class="hero-social glass-pill">
       
       <a href="http://192.168.140.128/wordpress/?page_id=78" target="_blank" rel="noopener"><span class="soc-icon">◈</span>期末作业站</a>
@@ -76,9 +76,9 @@
       
     </div>
     <div class="hero-stats">
-      <div class="hero-stat glass"><b>2025</b><span>入学年级</span></div>
-      <div class="hero-stat glass"><b>NO.3</b><span>护网吉林省</span></div>
-      <div class="hero-stat glass"><b>1st</b><span>学期 Linux</span></div>
+      <div class="hero-stat glass"><b>Linux</b><span>主力系统</span></div>
+      <div class="hero-stat glass"><b>Web</b><span>安全方向</span></div>
+      <div class="hero-stat glass"><b>CTF</b><span>以赛促学</span></div>
     </div>
   </div>
   <div class="scroll-cue" id="scroll-cue"><span>↓</span></div>
@@ -91,6 +91,40 @@
       <a href="/archives/">全部归档 →</a>
     </div>
 
+    
+    <article class="post-card reveal">
+      <div class="post-meta">
+        <time datetime="2026-12-13">2026-12-13</time>
+        
+        <span class="post-cat">课程笔记</span>
+        
+      </div>
+      <h3 class="post-title"><a href="/2026/12/13/linux-user-management/">Linux 用户管理：从建用户到设密码策略</a></h3>
+      <p class="post-excerpt">用户管理这块，做完作业才明白它和安全的联系有多紧。几个常用命令记下来。 建一个普通用户123groupadd devuseradd -m -s /bin/bash -G dev,docker devinid devin -m 建家目录，-s…</p>
+      <div class="post-foot">
+        
+        <div class="post-tags"><span class="tag">#Linux</span><span class="tag">#安全</span><span class="tag">#用户</span></div>
+        
+        <a class="read-more" href="/2026/12/13/linux-user-management/">阅读全文 →</a>
+      </div>
+    </article>
+    
+    <article class="post-card reveal">
+      <div class="post-meta">
+        <time datetime="2026-12-13">2026-12-13</time>
+        
+        <span class="post-cat">课程笔记</span>
+        
+      </div>
+      <h3 class="post-title"><a href="/2026/12/13/hardlink-vs-symlink/">软链接和硬链接，到底差在哪</a></h3>
+      <p class="post-excerpt">做文件目录作业的时候，有个实验专门对比硬链接和软链接。做完才真正搞懂这俩的区别，比背定义有用多了。 先建两个链接在目录里建个文件，再分别建硬链接和软链接： 123echo &amp;quot;important data&amp;quot; &amp;gt; or…</p>
+      <div class="post-foot">
+        
+        <div class="post-tags"><span class="tag">#Linux</span><span class="tag">#命令</span><span class="tag">#文件系统</span></div>
+        
+        <a class="read-more" href="/2026/12/13/hardlink-vs-symlink/">阅读全文 →</a>
+      </div>
+    </article>
     
     <article class="post-card reveal">
       <div class="post-meta">
@@ -160,33 +194,21 @@
       </div>
     </article>
     
-    <article class="post-card reveal">
-      <div class="post-meta">
-        <time datetime="2026-11-22">2026-11-22</time>
-        
-        <span class="post-cat">经历</span>
-        
-      </div>
-      <h3 class="post-title"><a href="/2026/11/22/huwang-notes/">护网那阵子，我学到的几件事</a></h3>
-      <p class="post-excerpt">护网行动吉林省第三名。这是去年到今年之间，我花时间最多的一件事。 具体过程不方便细说，但有几件事挺值得记下来，也算给自己留个备忘。 攻击面思维以前学安全，总觉得是”学一堆漏洞利用工具”。真到了护网才发现，最重要的能力是先看清楚对方暴露了什么…</p>
-      <div class="post-foot">
-        
-        <div class="post-tags"><span class="tag">#护网</span><span class="tag">#安全</span><span class="tag">#比赛</span></div>
-        
-        <a class="read-more" href="/2026/11/22/huwang-notes/">阅读全文 →</a>
-      </div>
-    </article>
-    
 
+    
+    <nav class="pagination">
+      
+      <span class="page-indicator">1 / 2</span>
+      <a class="page-btn" href="/page/2/">下一页 →</a>
+    </nav>
     
   </div>
 </section>
 </main>
   <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-brand"><span class="fb-dot"></span>吝西钊's SecLab</div>
-    <p>© 2026 吝西钊 · Hexo 生成 · 主题、图标、背景全部自己写的</p>
-    <p class="footer-sub">学号 202550100110 · 护网行动吉林省第三名</p>
+    <div class="footer-brand"><span class="fb-dot"></span>LinXXz's SecLab</div>
+    <p>© 2026 LinXXz · Hexo 生成 · 主题、图标、背景全部自己写的</p>
   </div>
 </footer>
 
@@ -205,7 +227,7 @@
   </div>
 
   <script>
-    window.__POSTS__ = [{"title":"我的 Linux 期末作业，做成了一个网站","url":"/2026/12/10/linux-final-project/","date":"2026-12-10"},{"title":"给自己写了个玻璃拟态主题","url":"/2026/12/13/glass-theme-notes/","date":"2026-12-13"},{"title":"护网那阵子，我学到的几件事","url":"/2026/11/22/huwang-notes/","date":"2026-11-22"},{"title":"这个博客是怎么搭起来的","url":"/2026/12/13/how-i-built-this-blog/","date":"2026-12-13"},{"title":"第一次学 Linux，我这学期真正在用的命令","url":"/2026/12/11/linux-commands-i-actually-use/","date":"2026-12-11"}];
+    window.__POSTS__ = [{"title":"我的 Linux 期末作业，做成了一个网站","url":"/2026/12/10/linux-final-project/","date":"2026-12-10"},{"title":"给自己写了个玻璃拟态主题","url":"/2026/12/13/glass-theme-notes/","date":"2026-12-13"},{"title":"护网那阵子，我学到的几件事","url":"/2026/11/22/huwang-notes/","date":"2026-11-22"},{"title":"这个博客是怎么搭起来的","url":"/2026/12/13/how-i-built-this-blog/","date":"2026-12-13"},{"title":"第一次学 Linux，我这学期真正在用的命令","url":"/2026/12/11/linux-commands-i-actually-use/","date":"2026-12-11"},{"title":"软链接和硬链接，到底差在哪","url":"/2026/12/13/hardlink-vs-symlink/","date":"2026-12-13"},{"title":"Linux 用户管理：从建用户到设密码策略","url":"/2026/12/13/linux-user-management/","date":"2026-12-13"}];
   </script>
   <script src="/js/main.js"></script>
 </body>
