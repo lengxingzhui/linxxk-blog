@@ -56,9 +56,9 @@
   var typed = $('#typed');
   if (typed) {
     var words = [
-      'echo "第一次学 Linux，把学到的都做出来"',
-      '护网行动 · 吉林省第三名',
-      'network security, class of 2025',
+      'echo "keep learning, keep building"',
+      '网络安全 · 渗透测试 · CTF',
+      'network security, one command at a time',
       'learning by building things'
     ];
     var wi = 0, ci = 0, del = false;
