@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="一个网安大二学生的折腾记录：Linux、CTF、护网、还有期末作业。">
+<meta name="author" content="吝西钊">
+<meta name="theme-color" content="#5b83ff">
+<link rel="icon" href="/images/mark.svg" type="image/svg+xml">
+<title>给自己写了个玻璃拟态主题 | 吝西钊 · 日志</title>
+<script>
+(function () {
+  var dark = false;
+  try { var s = localStorage.getItem('seclab-theme'); if (s) dark = s === 'dark'; }
+  catch (e) {}
+  document.documentElement.className = dark ? 'dark' : 'light';
+  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+})();
+</script>
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+<body class="page-inner">
+  <header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5b83ff"/><stop offset="1" stop-color="#22c9a8"/>
+        </linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#brandGrad)"/>
+        <path d="M17 24 l11 8 -11 8" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="33" y="39" width="15" height="4.4" rx="2.2" fill="#fff"/>
+        <circle cx="49" cy="17" r="3.4" fill="#fff" opacity=".72"/>
+      </svg>
+      <span class="brand-text">吝西钊 · 日志</span>
+    </a>
+    <nav class="nav" id="main-nav" aria-label="主导航">
+      <a href="/" class="">首页</a>
+      <a href="/archives/" class="">归档</a>
+      <a href="/archives/#tags">标签</a>
+      <a href="/archives/#categories">分类</a>
+      <a href="http://192.168.140.128/wordpress/?page_id=78" target="_blank" rel="noopener">期末作业</a>
+      <a href="/about/" class="">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换主题">☾</button>
+      <button id="search-open" class="icon-btn" type="button" aria-label="搜索">⌕</button>
+      <button id="nav-toggle" class="icon-btn menu-btn" type="button" aria-label="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+  <main id="main-content"><article class="article-wrap">
+  <div class="article-head glass reveal">
+    <div class="article-meta">
+      <time datetime="2026-12-13">2026-12-13</time>
+      
+      <span class="article-cat">◈ 前端</span>
+      
+    </div>
+    <h1 class="article-title">给自己写了个玻璃拟态主题</h1>
+    
+    <div class="article-tags"><span class="tag">#Hexo</span><span class="tag">#CSS</span><span class="tag">#前端</span></div>
+    
+  </div>
+
+  <div class="article-body glass reveal">
+    <p>之前做作业的时候，前端 UI 这块花了不少功夫。这次搭博客，我想试试另一种风格：苹果那种浅色毛玻璃、卡片悬浮的感觉。</p>
+<p>主题是我自己写的，没用现成的。原因很简单——现成主题改起来束手束脚，自己写反而更快，而且想要什么效果就能加什么。</p>
+<h2 id="玻璃效果怎么来的"><a href="#玻璃效果怎么来的" class="headerlink" title="玻璃效果怎么来的"></a>玻璃效果怎么来的</h2><p>核心就一条 CSS：</p>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-class">.glass</span> &#123;</span><br><span class="line">  <span class="attribute">background</span>: <span class="built_in">rgba</span>(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, <span class="number">0.58</span>);</span><br><span class="line">  <span class="attribute">backdrop-filter</span>: <span class="built_in">saturate</span>(<span class="number">180%</span>) <span class="built_in">blur</span>(<span class="number">22px</span>);</span><br><span class="line">  <span class="attribute">border</span>: <span class="number">1px</span> solid <span class="built_in">rgba</span>(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, <span class="number">0.75</span>);</span><br><span class="line">  <span class="attribute">box-shadow</span>: <span class="number">0</span> <span class="number">12px</span> <span class="number">40px</span> <span class="built_in">rgba</span>(<span class="number">0</span>, <span class="number">32</span>, <span class="number">96</span>, <span class="number">0.08</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>backdrop-filter</code> 是关键，它能让元素背后的内容模糊掉，模拟出玻璃透光的质感。配合半透明白色背景和一圈亮边框，苹果那个味儿就出来了。</p>
+<p>悬浮效果靠 <code>transform: translateY(-6px)</code> 加上更深的阴影，鼠标移上去卡片会轻轻抬起。这个细节不大，但手感很好。</p>
+<h2 id="做了哪些功能"><a href="#做了哪些功能" class="headerlink" title="做了哪些功能"></a>做了哪些功能</h2><p>按”功能点”的思路，我把博客拆成这样：</p>
+<ul>
+<li><strong>粒子背景</strong>：canvas 画的，节点会缓慢飘动，靠近的会自动连线</li>
+<li><strong>打字机首屏</strong>：几组词循环切换</li>
+<li><strong>文章卡片</strong>：玻璃卡片 + 悬浮动画 + 滚动进入视口时渐显</li>
+<li><strong>归档页</strong>：按年份分组</li>
+<li><strong>返回顶部</strong>：滚动超过一定距离才出现</li>
+<li><strong>移动端适配</strong>：导航折叠成汉堡菜单，卡片变单列</li>
+<li><strong>无障碍</strong>：<code>prefers-reduced-motion</code> 开启时关掉所有动画</li>
+</ul>
+<h2 id="一点体会"><a href="#一点体会" class="headerlink" title="一点体会"></a>一点体会</h2><p>现在 AI 帮写前端比前几年方便太多了。以前调个毛玻璃效果得自己翻文档试参数，现在能直接问。但真正决定成品好不好看的，还是自己想清楚要什么风格、什么层次。</p>
+<p>工具变了，审美这件事还是得自己来。</p>
+
+  </div>
+
+  <div class="article-nav">
+    <a class="glass nav-card" href="/2026/12/13/how-i-built-this-blog/"><span>← 上一篇</span><strong>这个博客是怎么搭起来的</strong></a>
+    <a class="glass nav-card" href="/2026/12/11/linux-commands-i-actually-use/"><span>下一篇 →</span><strong>第一次学 Linux，我这学期真正在用的命令</strong></a>
+  </div>
+</article>
+</main>
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="fb-dot"></span>吝西钊's SecLab</div>
+    <p>© 2026 吝西钊 · Hexo 生成 · 主题、图标、背景全部自己写的</p>
+    <p class="footer-sub">学号 202550100110 · 护网行动吉林省第三名</p>
+  </div>
+</footer>
+
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部">↑</button>
+
+  <div id="search-modal" class="search-modal" aria-hidden="true">
+    <div class="search-box glass">
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input id="search-input" type="search" placeholder="搜索文章标题…" autocomplete="off">
+        <button id="search-close" type="button" aria-label="关闭搜索">✕</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script>
+    window.__POSTS__ = [{"title":"我的 Linux 期末作业，做成了一个网站","url":"/2026/12/10/linux-final-project/","date":"2026-12-10"},{"title":"给自己写了个玻璃拟态主题","url":"/2026/12/13/glass-theme-notes/","date":"2026-12-13"},{"title":"护网那阵子，我学到的几件事","url":"/2026/11/22/huwang-notes/","date":"2026-11-22"},{"title":"这个博客是怎么搭起来的","url":"/2026/12/13/how-i-built-this-blog/","date":"2026-12-13"},{"title":"第一次学 Linux，我这学期真正在用的命令","url":"/2026/12/11/linux-commands-i-actually-use/","date":"2026-12-11"}];
+  </script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
