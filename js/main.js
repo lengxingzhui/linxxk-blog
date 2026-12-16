@@ -85,8 +85,8 @@
     var pts = [], w = 0, h = 0, dpr = 1;
     function colors() {
       var dark = document.documentElement.classList.contains('dark');
-      return dark ? { dot: 'rgba(120,200,255,.5)', line: 'rgba(34,211,238,', glow: 'rgba(59,130,246,.5)' }
-                  : { dot: 'rgba(34,211,238,.4)', line: 'rgba(34,211,238,', glow: 'rgba(59,130,246,.45)' };
+      return dark ? { dot: 'rgba(120,200,255,.5)', line: 'rgba(109,131,242,', glow: 'rgba(74,158,255,.5)' }
+                  : { dot: 'rgba(109,131,242,.4)', line: 'rgba(109,131,242,', glow: 'rgba(74,158,255,.45)' };
     }
     var col = colors();
     function resize() {

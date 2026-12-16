@@ -3,10 +3,10 @@
    =================================================================== */
 
 :root {
-  --accent: #22d3ee;
-  --accent-2: #3b82f6;
-  --accent-3: #6366f1;
-  --accent-soft: rgba(34, 211, 238, .12);
+  --accent: #6d83f2;
+  --accent-2: #4a9eff;
+  --accent-3: #9d8cf8;
+  --accent-soft: rgba(109, 131, 242, .12);
   --radius: 20px;
   --glass-blur: 20px;
   --maxw: 1080px;
@@ -17,8 +17,8 @@
 
 /* ---------- light (default) ---------- */
 html.light {
-  --bg: #eef3fb;
-  --bg-soft: #e6ecf7;
+  --bg: #f7f8fb;
+  --bg-soft: #eef0f6;
   --text: #1a2436;
   --text-dim: #5c6b85;
   --card: rgba(255, 255, 255, .58);
@@ -32,16 +32,16 @@ html.light {
   --pill-bg: rgba(255, 255, 255, .42);
   --pill-border: rgba(255, 255, 255, .72);
   --tag-bg: rgba(91, 131, 255, .08);
-  --orb-1: rgba(34, 211, 238, .24);
-  --orb-2: rgba(59, 130, 246, .2);
-  --orb-3: rgba(99, 102, 241, .14);
-  --grid-line: rgba(34, 211, 238, .05);
+  --orb-1: rgba(109, 131, 242, .24);
+  --orb-2: rgba(74, 158, 255, .2);
+  --orb-3: rgba(157, 140, 248, .14);
+  --grid-line: rgba(109, 131, 242, .05);
 }
 
 /* ---------- dark ---------- */
 html.dark {
-  --bg: #071120;
-  --bg-soft: #0a1830;
+  --bg: #0a0c11;
+  --bg-soft: #10131a;
   --text: #e9eef9;
   --text-dim: #9aabc4;
   --card: rgba(28, 40, 64, .5);
@@ -55,10 +55,10 @@ html.dark {
   --pill-bg: rgba(255, 255, 255, .1);
   --pill-border: rgba(255, 255, 255, .2);
   --tag-bg: rgba(255, 255, 255, .08);
-  --orb-1: rgba(34, 211, 238, .22);
-  --orb-2: rgba(59, 130, 246, .2);
-  --orb-3: rgba(99, 102, 241, .16);
-  --grid-line: rgba(34, 211, 238, .05);
+  --orb-1: rgba(109, 131, 242, .22);
+  --orb-2: rgba(74, 158, 255, .2);
+  --orb-3: rgba(157, 140, 248, .16);
+  --grid-line: rgba(109, 131, 242, .05);
 }
 
 * { box-sizing: border-box; }
@@ -198,7 +198,7 @@ body.page-inner .site-header {
 .eyebrow-dot {
   width: 7px; height: 7px; border-radius: 50%;
   background: var(--accent-2);
-  box-shadow: 0 0 0 4px rgba(34, 201, 168, .18);
+  box-shadow: 0 0 0 4px rgba(109, 131, 242, .18);
 }
 .hero-greeting {
   margin: 30px 0 0;
@@ -454,49 +454,13 @@ body.page-inner .site-header {
 }
 
 
-/* ===== 日式赛博 · 片假名 + 全息玻璃 ===== */
-.katakana-bg{
-  position:absolute; right:1vw; top:12%; z-index:0;
-  font-family:var(--mono); font-size:clamp(70px,13vw,170px); font-weight:900;
-  letter-spacing:.05em; writing-mode:vertical-rl;
-  color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.07);
-  opacity:.55; user-select:none; pointer-events:none;
-}
-html.dark .katakana-bg{ -webkit-text-stroke:1px rgba(255,255,255,.05); }
-.kana-tag{
-  font-family:var(--mono); font-size:11px; letter-spacing:.08em;
-  padding:2px 8px; border-radius:6px; margin-right:2px;
-  background:rgba(255,92,208,.12); border:1px solid rgba(255,92,208,.32);
-  color:var(--accent);
-}
-.hero-greeting{ text-shadow:0 6px 30px rgba(0,0,0,.14); }
-.prompt{ color:var(--accent-2); }
-.post-card,.article-head,.article-body,.archive-list,.tool-card{ position:relative; }
-.post-card::before,.article-head::before,.article-body::before{
-  content://; position:absolute; inset:0; border-radius:inherit; padding:1px;
-  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 40%,rgba(91,131,255,.12));
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; opacity:.45;
-}
-.post-card:hover::before{ opacity:.95; }
-
-
 /* ===== 线条兔子（line art）===== */
 .hero-bunny{
   width:150px;height:150px;margin:0 auto 8px;
-  filter:drop-shadow(0 0 22px rgba(34,211,238,.35));
+  filter:drop-shadow(0 0 22px rgba(109,131,242,.32));
   animation:bunnyFloat 4.2s ease-in-out infinite;
 }
 .hero-bunny svg{width:100%;height:100%;display:block}
 @keyframes bunnyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(max-width:560px){.hero-bunny{width:120px;height:120px}}
-
-
-/* ===== 厚涂武士背景 ===== */
-.samurai-bg{
-  position:absolute; right:-4%; top:6%; width:min(520px,58vw);
-  opacity:.55; pointer-events:none; user-select:none;
-  -webkit-mask-image:radial-gradient(ellipse at 50% 50%, #000 30%, transparent 72%);
-  mask-image:radial-gradient(ellipse at 50% 50%, #000 30%, transparent 72%);
 }
-@media(max-width:860px){.samurai-bg{width:min(360px,90vw);right:-10%;opacity:.4}}
