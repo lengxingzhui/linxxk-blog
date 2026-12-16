@@ -120,7 +120,7 @@
         
       </div>
       <h3 class="post-title"><a href="/2026/12/13/glass-theme-notes/">给自己写了个玻璃拟态主题</a></h3>
-      <p class="post-excerpt">这次搭博客，我想试试苹果那种浅色毛玻璃、卡片悬浮的感觉。 主题自己写的，没套现成的，套现成的改起来反而束手束脚。 玻璃效果怎么来的核心就一条 CSS： 123456.glass &amp;#123; background: rgba(255, 25…</p>
+      <p class="post-excerpt">主题是自己写的，想试试苹果那种毛玻璃。 玻璃效果就一条 backdrop-filter： 12345.glass &amp;#123; background: rgba(255, 255, 255, 0.58); backdrop-filter: …</p>
       <div class="post-foot">
         
         <div class="post-tags"><span class="tag">#Hexo</span><span class="tag">#CSS</span><span class="tag">#前端</span></div>
@@ -137,7 +137,7 @@
         
       </div>
       <h3 class="post-title"><a href="/2026/12/09/linux-final-project/">我的 Linux 期末作业，做成了一个网站</a></h3>
-      <p class="post-excerpt">这学期第一次系统学 Linux，期末作业我不想只交一份文档。老师让做的东西，我总想把它真正跑起来看看。 于是就有了这个站点：一台跑着 Ubuntu + Apache 的服务器，上面装了 WordPress，我又顺手给它写了个科技风格的主题。…</p>
+      <p class="post-excerpt">这学期的期末作业，我做成了一个网站。 一台 Ubuntu + Apache 的服务器，装了 WordPress，主题自己写的。装系统、建数据库、调权限，都是自己一点点试出来的。 过程中卡过几个地方： 目录权限。 WordPress 传文件失…</p>
       <div class="post-foot">
         
         <div class="post-tags"><span class="tag">#Linux</span><span class="tag">#WordPress</span><span class="tag">#期末</span></div>
@@ -154,7 +154,7 @@
         
       </div>
       <h3 class="post-title"><a href="/2026/11/13/pentest-lab/">内网渗透靶场</a></h3>
-      <p class="post-excerpt">靶机 Win7、攻击机 Kali，都在本地虚拟机里，属于课程授权的教学环境，所有操作只针对这台靶机。 两台都加了第二块网卡，连在同一个网段（靶机 192.168.122.129、Kali 192.168.122.128）。下面按操作顺序贴截…</p>
+      <p class="post-excerpt">靶机 Win7，攻击机 Kali，两台都加了第二块网卡连在同一个网段（我这边靶机是 192.168.122.129，Kali 是 192.168.122.128，跟笔记里的两个 IP 正好反过来）。下面按操作的先后顺序贴截图，每张配一句话。…</p>
       <div class="post-foot">
         
         <div class="post-tags"><span class="tag">#内网渗透</span><span class="tag">#Kali</span><span class="tag">#getshell</span><span class="tag">#MS17-010</span><span class="tag">#靶场</span></div>
@@ -171,7 +171,7 @@
         
       </div>
       <h3 class="post-title"><a href="/2026/11/07/linux-user-management/">Linux 用户管理：从建用户到设密码策略</a></h3>
-      <p class="post-excerpt">用户管理这块，几个常用命令记下来。 建一个普通用户123groupadd devuseradd -m -s /bin/bash -G dev,docker devinid devin -m 建家目录，-s 指定 shell，-G 指定附加组…</p>
+      <p class="post-excerpt">用户管理这块，几个常用命令。 建普通用户123groupadd devuseradd -m -s /bin/bash -G dev,docker devinid devin -m 建家目录，-s 指定 shell，-G 附加组。 建不能登录…</p>
       <div class="post-foot">
         
         <div class="post-tags"><span class="tag">#Linux</span><span class="tag">#安全</span><span class="tag">#用户</span></div>
@@ -188,7 +188,7 @@
         
       </div>
       <h3 class="post-title"><a href="/2026/11/02/hardlink-vs-symlink/">软链接和硬链接，到底差在哪</a></h3>
-      <p class="post-excerpt">做文件目录作业的时候，有个实验专门对比硬链接和软链接。做完才分清这俩的区别。 先建两个链接在目录里建个文件，再分别建硬链接和软链接： 123echo &amp;quot;important data&amp;quot; &amp;gt; original.txtl…</p>
+      <p class="post-excerpt">做文件目录作业的时候，有个实验对比硬链接和软链接。 先建两个： 123echo &amp;quot;important data&amp;quot; &amp;gt; original.txtln original.txt hard.txt # 硬链接ln -s …</p>
       <div class="post-foot">
         
         <div class="post-tags"><span class="tag">#Linux</span><span class="tag">#命令</span><span class="tag">#文件系统</span></div>
@@ -205,7 +205,7 @@
         
       </div>
       <h3 class="post-title"><a href="/2026/10/26/linux-commands-i-actually-use/">第一次学 Linux，我这学期真正在用的命令</a></h3>
-      <p class="post-excerpt">今年第一次上 Linux 专业课。课本上的命令表很长，但真正记下来的，都是被问题逼着查过、又自己敲过好几遍的那些。按用途理一遍，也顺便给期末答辩备个底。 看系统状态123456uname -a # 内核和发行版信息lsb_release -…</p>
+      <p class="post-excerpt">第一次上 Linux 课。课本命令表很长，真记住的都是被问题逼着查过、自己敲过好几遍的。 看系统状态123456uname -alsb_release -auptimefree -hdf -htop / htop 装完 Ubuntu Ser…</p>
       <div class="post-foot">
         
         <div class="post-tags"><span class="tag">#Linux</span><span class="tag">#命令</span><span class="tag">#笔记</span></div>

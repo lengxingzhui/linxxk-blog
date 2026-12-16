@@ -66,19 +66,16 @@
   </div>
 
   <div class="article-body glass reveal">
-    <p>做文件目录作业的时候，有个实验专门对比硬链接和软链接。做完才分清这俩的区别。</p>
-<h2 id="先建两个链接"><a href="#先建两个链接" class="headerlink" title="先建两个链接"></a>先建两个链接</h2><p>在目录里建个文件，再分别建硬链接和软链接：</p>
+    <p>做文件目录作业的时候，有个实验对比硬链接和软链接。</p>
+<p>先建两个：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;important data&quot;</span> &gt; original.txt</span><br><span class="line"><span class="built_in">ln</span> original.txt hard.txt      <span class="comment"># 硬链接</span></span><br><span class="line"><span class="built_in">ln</span> -s original.txt soft.txt   <span class="comment"># 软链接</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="用-ls-li-看-inode"><a href="#用-ls-li-看-inode" class="headerlink" title="用 ls -li 看 inode"></a>用 ls -li 看 inode</h2><p><code>ls -li</code> 能同时看到 inode 号和链接数，这是关键一步：硬链接和源文件的 <strong>inode 号相同</strong>，软链接则不一样。</p>
-<h2 id="删掉源文件试试"><a href="#删掉源文件试试" class="headerlink" title="删掉源文件试试"></a>删掉源文件试试</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">rm</span> original.txt</span><br><span class="line"><span class="built_in">cat</span> hard.txt   <span class="comment"># 还能读到内容</span></span><br><span class="line"><span class="built_in">cat</span> soft.txt   <span class="comment"># 报错，找不到文件</span></span><br></pre></td></tr></table></figure>
+<p>ls -li 看 inode：硬链接和源文件 inode 号相同，软链接不一样。</p>
+<p>删掉源文件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">rm</span> original.txt</span><br><span class="line"><span class="built_in">cat</span> hard.txt   <span class="comment"># 还能读</span></span><br><span class="line"><span class="built_in">cat</span> soft.txt   <span class="comment"># 报错</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="为什么"><a href="#为什么" class="headerlink" title="为什么"></a>为什么</h2><ul>
-<li><strong>硬链接</strong>：和源文件指向同一个 inode，相当于给同一个文件多起了个名字。删掉源文件，inode 还在，内容还在。</li>
-<li><strong>软链接</strong>：存的是「源文件的路径」，相当于快捷方式。源文件删了，路径失效，链接就断了。</li>
-</ul>
-<p>一句话：硬链接是「同一个文件的另一个名字」，软链接是「指向路径的快捷方式」。</p>
-<h2 id="一个容易踩的坑"><a href="#一个容易踩的坑" class="headerlink" title="一个容易踩的坑"></a>一个容易踩的坑</h2><p><code>ln -s</code> 后面的路径尽量写绝对路径。因为软链接存的是路径字符串，如果写相对路径，链接文件被移动位置后，就会指向错误的地方。</p>
+<p>原因：硬链接和源文件指向同一个 inode，源文件删了内容还在；软链接存的是路径，源文件没了路径就断。</p>
+<p>还有个坑：ln -s 后面写绝对路径。写相对路径的话，链接文件一挪位置就指错地方。</p>
 
   </div>
 

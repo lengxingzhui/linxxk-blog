@@ -66,24 +66,12 @@
   </div>
 
   <div class="article-body glass reveal">
-    <p>这次搭博客，我想试试苹果那种浅色毛玻璃、卡片悬浮的感觉。</p>
-<p>主题自己写的，没套现成的，套现成的改起来反而束手束脚。</p>
-<h2 id="玻璃效果怎么来的"><a href="#玻璃效果怎么来的" class="headerlink" title="玻璃效果怎么来的"></a>玻璃效果怎么来的</h2><p>核心就一条 CSS：</p>
-<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-class">.glass</span> &#123;</span><br><span class="line">  <span class="attribute">background</span>: <span class="built_in">rgba</span>(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, <span class="number">0.58</span>);</span><br><span class="line">  <span class="attribute">backdrop-filter</span>: <span class="built_in">saturate</span>(<span class="number">180%</span>) <span class="built_in">blur</span>(<span class="number">22px</span>);</span><br><span class="line">  <span class="attribute">border</span>: <span class="number">1px</span> solid <span class="built_in">rgba</span>(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, <span class="number">0.75</span>);</span><br><span class="line">  <span class="attribute">box-shadow</span>: <span class="number">0</span> <span class="number">12px</span> <span class="number">40px</span> <span class="built_in">rgba</span>(<span class="number">0</span>, <span class="number">32</span>, <span class="number">96</span>, <span class="number">0.08</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+    <p>主题是自己写的，想试试苹果那种毛玻璃。</p>
+<p>玻璃效果就一条 backdrop-filter：</p>
+<figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-class">.glass</span> &#123;</span><br><span class="line">  <span class="attribute">background</span>: <span class="built_in">rgba</span>(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, <span class="number">0.58</span>);</span><br><span class="line">  <span class="attribute">backdrop-filter</span>: <span class="built_in">saturate</span>(<span class="number">180%</span>) <span class="built_in">blur</span>(<span class="number">22px</span>);</span><br><span class="line">  <span class="attribute">border</span>: <span class="number">1px</span> solid <span class="built_in">rgba</span>(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, <span class="number">0.75</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p><code>backdrop-filter</code> 是关键，它能让元素背后的内容模糊掉，模拟出玻璃透光的质感。配合半透明白色背景和一圈亮边框，苹果那个味儿就出来了。</p>
-<p>悬浮效果靠 <code>transform: translateY(-6px)</code> 加上更深的阴影，鼠标移上去卡片会轻轻抬起。这个细节不大，但手感很好。</p>
-<h2 id="做了哪些功能"><a href="#做了哪些功能" class="headerlink" title="做了哪些功能"></a>做了哪些功能</h2><p>按”功能点”的思路，我把博客拆成这样：</p>
-<ul>
-<li><strong>粒子背景</strong>：canvas 画的，节点会缓慢飘动，靠近的会自动连线</li>
-<li><strong>打字机首屏</strong>：几组词循环切换</li>
-<li><strong>文章卡片</strong>：玻璃卡片 + 悬浮动画 + 滚动进入视口时渐显</li>
-<li><strong>归档页</strong>：按年份分组</li>
-<li><strong>返回顶部</strong>：滚动超过一定距离才出现</li>
-<li><strong>移动端适配</strong>：导航折叠成汉堡菜单，卡片变单列</li>
-<li><strong>无障碍</strong>：<code>prefers-reduced-motion</code> 开启时关掉所有动画</li>
-</ul>
-<h2 id="一点体会"><a href="#一点体会" class="headerlink" title="一点体会"></a>一点体会</h2><p>毛玻璃其实就一条 <code>backdrop-filter: blur()</code> 加个半透明背景。真正费工夫的是想清楚要什么风格、什么层次，代码反而是最后一步。</p>
+<p>让背后的内容糊掉，加个半透明白底和亮边，就是玻璃感。悬浮是 translateY(-6px) 加阴影。</p>
+<p>其他还有：canvas 粒子、首屏打字机、文章卡片渐显、归档、返回顶部、移动端折叠菜单、prefers-reduced-motion 关动画。</p>
 
   </div>
 
