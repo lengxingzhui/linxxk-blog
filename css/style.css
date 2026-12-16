@@ -458,7 +458,7 @@ body.page-inner .site-header {
 .hero-bunny{
   width:150px;height:150px;margin:0 auto 8px;
   perspective:900px;
-  filter:drop-shadow(0 0 22px rgba(0,229,192,.4));
+  filter:drop-shadow(0 0 22px rgba(240,210,124,.45));
 }
 .hero-bunny svg{width:100%;height:100%;display:block;animation:bunnyFloat 4.6s ease-in-out infinite}
 @keyframes bunnyFloat{0%,100%{transform:translateY(0) rotateY(-20deg) rotateX(6deg)}50%{transform:translateY(-8px) rotateY(20deg) rotateX(-6deg)}}
