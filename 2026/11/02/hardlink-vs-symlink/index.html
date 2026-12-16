@@ -7,7 +7,7 @@
 <meta name="author" content="LinXXz">
 <meta name="theme-color" content="#5b83ff">
 <link rel="icon" href="/images/mark.svg" type="image/svg+xml">
-<title>软链接和硬链接，到底差在哪 | LinXXz</title>
+<title>软链接硬链接区别（linux基础，重要考点） | LinXXz</title>
 <script>
 (function () {
   var dark = true;
@@ -59,14 +59,14 @@
       <span class="article-cat">◈ 课程笔记</span>
       
     </div>
-    <h1 class="article-title">软链接和硬链接，到底差在哪</h1>
+    <h1 class="article-title">软链接硬链接区别（linux基础，重要考点）</h1>
     
     <div class="article-tags"><span class="tag">#Linux</span><span class="tag">#命令</span><span class="tag">#文件系统</span></div>
     
   </div>
 
   <div class="article-body glass reveal">
-    <p>做文件目录作业的时候，有个实验对比硬链接和软链接。</p>
+    <p>linux实验对比硬链接和软链接。</p>
 <p>先建两个：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;important data&quot;</span> &gt; original.txt</span><br><span class="line"><span class="built_in">ln</span> original.txt hard.txt      <span class="comment"># 硬链接</span></span><br><span class="line"><span class="built_in">ln</span> -s original.txt soft.txt   <span class="comment"># 软链接</span></span><br></pre></td></tr></table></figure>
 
@@ -75,7 +75,7 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">rm</span> original.txt</span><br><span class="line"><span class="built_in">cat</span> hard.txt   <span class="comment"># 还能读</span></span><br><span class="line"><span class="built_in">cat</span> soft.txt   <span class="comment"># 报错</span></span><br></pre></td></tr></table></figure>
 
 <p>原因：硬链接和源文件指向同一个 inode，源文件删了内容还在；软链接存的是路径，源文件没了路径就断。</p>
-<p>还有个坑：ln -s 后面写绝对路径。写相对路径的话，链接文件一挪位置就指错地方。</p>
+<p>注：ln -s 后面写绝对路径。写相对路径的话，链接文件一挪位置就指错地方。</p>
 
   </div>
 
@@ -107,7 +107,7 @@
   </div>
 
   <script>
-    window.__POSTS__ = [{"title":"我的 Linux 期末作业，做成了一个网站","url":"/2026/12/09/linux-final-project/","date":"2026-12-09"},{"title":"给自己写了个玻璃拟态主题","url":"/2026/12/13/glass-theme-notes/","date":"2026-12-13"},{"title":"护网那阵子，我学到的几件事","url":"/2026/10/18/huwang-notes/","date":"2026-10-18"},{"title":"第一次学 Linux，我这学期真正在用的命令","url":"/2026/10/26/linux-commands-i-actually-use/","date":"2026-10-26"},{"title":"软链接和硬链接，到底差在哪","url":"/2026/11/02/hardlink-vs-symlink/","date":"2026-11-02"},{"title":"Linux 用户管理：从建用户到设密码策略","url":"/2026/11/07/linux-user-management/","date":"2026-11-07"},{"title":"内网渗透靶场","url":"/2026/11/13/pentest-lab/","date":"2026-11-13"}];
+    window.__POSTS__ = [{"title":"期末作业困难与心得","url":"/2026/12/09/linux-final-project/","date":"2026-12-09"},{"title":"玻璃拟态（前端html展示）","url":"/2026/12/13/glass-theme-notes/","date":"2026-12-13"},{"title":"护网复盘，再接再厉！","url":"/2026/10/18/huwang-notes/","date":"2026-10-18"},{"title":"第一次学 Linux，我这学期真正在用的命令","url":"/2026/10/26/linux-commands-i-actually-use/","date":"2026-10-26"},{"title":"软链接硬链接区别（linux基础，重要考点）","url":"/2026/11/02/hardlink-vs-symlink/","date":"2026-11-02"},{"title":"Linux 用户管理：从建用户到设密码策略","url":"/2026/11/07/linux-user-management/","date":"2026-11-07"},{"title":"内网渗透靶场","url":"/2026/11/13/pentest-lab/","date":"2026-11-13"}];
   </script>
   <script src="/js/main.js"></script>
 </body>
