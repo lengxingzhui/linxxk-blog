@@ -66,7 +66,7 @@
   </div>
 
   <div class="article-body glass reveal">
-    <p>做文件目录作业的时候，有个实验专门对比硬链接和软链接。做完才真正搞懂这俩的区别，比背定义有用多了。</p>
+    <p>做文件目录作业的时候，有个实验专门对比硬链接和软链接。做完才分清这俩的区别。</p>
 <h2 id="先建两个链接"><a href="#先建两个链接" class="headerlink" title="先建两个链接"></a>先建两个链接</h2><p>在目录里建个文件，再分别建硬链接和软链接：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;important data&quot;</span> &gt; original.txt</span><br><span class="line"><span class="built_in">ln</span> original.txt hard.txt      <span class="comment"># 硬链接</span></span><br><span class="line"><span class="built_in">ln</span> -s original.txt soft.txt   <span class="comment"># 软链接</span></span><br></pre></td></tr></table></figure>
 

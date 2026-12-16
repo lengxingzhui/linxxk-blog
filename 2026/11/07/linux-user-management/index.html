@@ -66,7 +66,7 @@
   </div>
 
   <div class="article-body glass reveal">
-    <p>用户管理这块，做完作业才明白它和安全的联系有多紧。几个常用命令记下来。</p>
+    <p>用户管理这块，几个常用命令记下来。</p>
 <h2 id="建一个普通用户"><a href="#建一个普通用户" class="headerlink" title="建一个普通用户"></a>建一个普通用户</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">groupadd dev</span><br><span class="line">useradd -m -s /bin/bash -G dev,docker devin</span><br><span class="line"><span class="built_in">id</span> devin</span><br></pre></td></tr></table></figure>
 
 <p><code>-m</code> 建家目录，<code>-s</code> 指定 shell，<code>-G</code> 指定附加组。</p>
@@ -79,7 +79,7 @@
 <h2 id="密码策略"><a href="#密码策略" class="headerlink" title="密码策略"></a>密码策略</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">chage -M 60 -d 0 devin</span><br><span class="line">chage -l devin</span><br></pre></td></tr></table></figure>
 
 <p><code>-M 60</code> 设最长 60 天更换，<code>-d 0</code> 让下次登录强制改密码。</p>
-<h2 id="为什么和网安有关"><a href="#为什么和网安有关" class="headerlink" title="为什么和网安有关"></a>为什么和网安有关</h2><p>服务账号用 <code>nologin</code>、权限最小化、密码强制轮换——这些是日常运维的基本功，也是安全加固里最常见的几项。用户和用户组管理不是背命令，是把「谁能做什么」这件事管清楚。</p>
+<h2 id="为什么和网安有关"><a href="#为什么和网安有关" class="headerlink" title="为什么和网安有关"></a>为什么和网安有关</h2><p>服务账号用 <code>nologin</code>、权限最小化、密码强制轮换——这些是日常运维的基本功，也是安全加固里最常见的几项。用户和用户组管理，说到底就是把「谁能做什么」管清楚。</p>
 
   </div>
 

@@ -66,8 +66,8 @@
   </div>
 
   <div class="article-body glass reveal">
-    <p>之前做作业的时候，前端 UI 这块花了不少功夫。这次搭博客，我想试试另一种风格：苹果那种浅色毛玻璃、卡片悬浮的感觉。</p>
-<p>主题是我自己写的，没用现成的。原因很简单——现成主题改起来束手束脚，自己写反而更快，而且想要什么效果就能加什么。</p>
+    <p>这次搭博客，我想试试苹果那种浅色毛玻璃、卡片悬浮的感觉。</p>
+<p>主题自己写的，没套现成的，套现成的改起来反而束手束脚。</p>
 <h2 id="玻璃效果怎么来的"><a href="#玻璃效果怎么来的" class="headerlink" title="玻璃效果怎么来的"></a>玻璃效果怎么来的</h2><p>核心就一条 CSS：</p>
 <figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-class">.glass</span> &#123;</span><br><span class="line">  <span class="attribute">background</span>: <span class="built_in">rgba</span>(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, <span class="number">0.58</span>);</span><br><span class="line">  <span class="attribute">backdrop-filter</span>: <span class="built_in">saturate</span>(<span class="number">180%</span>) <span class="built_in">blur</span>(<span class="number">22px</span>);</span><br><span class="line">  <span class="attribute">border</span>: <span class="number">1px</span> solid <span class="built_in">rgba</span>(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, <span class="number">0.75</span>);</span><br><span class="line">  <span class="attribute">box-shadow</span>: <span class="number">0</span> <span class="number">12px</span> <span class="number">40px</span> <span class="built_in">rgba</span>(<span class="number">0</span>, <span class="number">32</span>, <span class="number">96</span>, <span class="number">0.08</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
